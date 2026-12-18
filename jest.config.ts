@@ -10,7 +10,7 @@ export default (): Config.InitialOptions => {
   const projects = ['<rootDir>/jest.config.unittest.ts']
 
   // Only include typetest if the directory exists and has test files
-  const typetestDir = path.join(__dirname, '__typetests__')
+  const typetestDir = path.join(process.cwd(), '__typetests__')
   if (fs.existsSync(typetestDir)) {
     const files = fs.readdirSync(typetestDir)
     if (files.some((file) => file.endsWith('.spec.ts'))) {
